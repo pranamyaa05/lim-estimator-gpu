@@ -27,10 +27,23 @@ python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 python scripts/paper_recompute_claims.py   # recompute the M1 = 20 benchmark numbers from data/
 python scripts/paper_figures.py            # regenerate the figures in figures/paper
-pytest tests
+python -m pytest tests
 ```
 
 The GPU path needs an NVIDIA GPU with CUDA; everything else runs on CPU.
+
+### Tiny CPU example
+
+Estimate the LIM for the default ferroconvection parameters (`r = 8.0`, `M1 = 20.0`) along 64 Fibonacci-sphere directions (runs on CPU in ~3 seconds):
+
+```python
+from ferro.gpu_lim import estimate
+from ferro.lim_reference import fibonacci_sphere
+from ferro.model import Params
+
+res = estimate([Params(r=8.0)], fibonacci_sphere(64), backend="cpu")
+print(f"LIM = {res['LIM'][0]:.6f}")  # LIM = 3.348127
+```
 
 ## Main results
 
